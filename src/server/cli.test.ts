@@ -147,7 +147,8 @@ it("serves the API and the MCP endpoint once started", async () => {
   const app = await startServer({ ...parseFlags(["--data", dataDir]), port: 0 });
   try {
     const address = app.addresses()[0];
-    if (!address) throw new Error("The server is not listening.");
+    if (typeof address !== "object")
+      throw new Error("The server is not listening on TCP.");
     const base = `http://127.0.0.1:${address.port}`;
 
     const health = await fetch(`${base}/api/health`);
