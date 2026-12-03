@@ -15,7 +15,8 @@ afterEach(async () => {
 
 function baseUrl(): string {
   const address = app.addresses()[0];
-  if (!address) throw new Error("The test server is not listening.");
+  if (typeof address !== "object")
+    throw new Error("The test server is not listening on TCP.");
   return `http://127.0.0.1:${address.port}`;
 }
 
