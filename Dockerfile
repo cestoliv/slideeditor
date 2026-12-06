@@ -45,7 +45,8 @@ RUN fc-cache -f
 # this system build, because Playwright ships no browser for musl.
 # The emoji font is there because the editor draws emoji in colour, and Alpine
 # ships no emoji face for Chromium to fall back on.
-RUN apk add --no-cache chromium font-noto-emoji
+# Chromium pulls in ffmpeg. The floor keeps out CVE-2026-135736 (deband filter).
+RUN apk add --no-cache chromium font-noto-emoji 'ffmpeg-libavcodec>=8.1.4-r0'
 ENV SLIDE_STUDIO_CHROMIUM=/usr/bin/chromium
 COPY --from=build /app/dist ./dist
 COPY bin ./bin
